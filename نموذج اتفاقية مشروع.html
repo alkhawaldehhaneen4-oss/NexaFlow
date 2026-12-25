@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Project Agreement</title>
+    <link rel="stylesheet" href="./style.css">
+
+    <style>
+        body {
+            margin: 0;
+            padding: 40px 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wrapper {
+            width: min(1080px, 100%);
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        h1 {
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 15px;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 6px;
+        }
+
+        input, select {
+            width: 100%;
+            font-size: 15px;
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(240px,1fr));
+            gap: 18px;
+        }
+
+        .field {
+            flex: 1;
+        }
+
+        .students-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 15px;
+            margin-top: 10px;
+        }
+
+        .students-table th {
+            padding: 12px;
+            text-align: center;
+            font-weight: bold;
+            background: rgba(28,126,214,0.08);
+            border: 1px solid var(--border);
+        }
+
+        .students-table td {
+            padding: 10px;
+            border: 1px solid var(--border);
+            background: #fff;
+        }
+
+        .agreement-box {
+            border: 1px solid #000;
+            padding: 12px;
+            margin-top: 15px;
+            font-size: 14px;
+            border-radius: 6px;
+            background: #ffffff;
+        }
+
+        .submit-btn {
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="wrapper page-wrapper">
+
+    <h1>PROJECT AGREEMENT</h1>
+    <p class="muted" style="text-align:center;">This agreement ensures alignment between students and supervisor before starting the graduation project journey.</p>
+
+    <form>
+
+        <label>PROJECT TITLE:</label>
+        <input type="text" name="project_title" required>
+
+        <div class="row">
+            <div class="field">
+                <label>SUPERVISOR:</label>
+                <input type="text" name="supervisor" required>
+            </div>
+            <div class="field">
+                <label>EMAIL:</label>
+                <input type="email" name="supervisor_email" required>
+            </div>
+        </div>
+
+        <label style="margin-top:20px;">STUDENTS:</label>
+
+        <table class="students-table table">
+            <tr>
+                <th style="width: 40px;">No</th>
+                <th>Name</th>
+                <th>Faculty</th>
+                <th>Major</th>
+                <th>Email</th>
+            </tr>
+
+            <tr>
+                <td>1.</td>
+                <td><input type="text" name="s1_name" required></td>
+
+                <td>
+                    <select name="s1_faculty" onchange="updateMajors(this, 's1_major')" required>
+                        <option value="">Select faculty</option>
+                        <option>كلية الاداب والعلوم</option>
+                        <option>كلية العلوم التربوية</option>
+                        <option>كلية المذاهب الفقهية</option>
+                        <option>كلية الفنون والعمارة الاسلامية</option>
+                        <option>كلية المال والاعمال</option>
+                        <option>كلية الشيخ نوح القضاة للشريعة والقانون</option>
+                        <option>كلية تكنولوجيا المعلومات</option>
+                        <option>كلية الدعوة واصول الدين</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="s1_major" name="s1_major" required>
+                        <option value="">Select major</option>
+                    </select>
+                </td>
+
+                <td><input type="email" name="s1_email" required></td>
+            </tr>
+
+            <tr>
+                <td>2.</td>
+                <td><input type="text" name="s2_name" required></td>
+
+                <td>
+                    <select name="s2_faculty" onchange="updateMajors(this, 's2_major')" required>
+                        <option value="">Select faculty</option>
+                        <option>كلية الاداب والعلوم</option>
+                        <option>كلية العلوم التربوية</option>
+                        <option>كلية المذاهب الفقهية</option>
+                        <option>كلية الفنون والعمارة الاسلامية</option>
+                        <option>كلية المال والاعمال</option>
+                        <option>كلية الشيخ نوح القضاة للشريعة والقانون</option>
+                        <option>كلية تكنولوجيا المعلومات</option>
+                        <option>كلية الدعوة واصول الدين</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="s2_major" name="s2_major" required>
+                        <option value="">Select major</option>
+                    </select>
+                </td>
+
+                <td><input type="email" name="s2_email" required></td>
+            </tr>
+
+            <tr>
+                <td>3.</td>
+                <td><input type="text" name="s3_name" required></td>
+
+                <td>
+                    <select name="s3_faculty" onchange="updateMajors(this, 's3_major')" required>
+                        <option value="">Select faculty</option>
+                        <option>كلية الاداب والعلوم</option>
+                        <option>كلية العلوم التربوية</option>
+                        <option>كلية المذاهب الفقهية</option>
+                        <option>كلية الفنون والعمارة الاسلامية</option>
+                        <option>كلية المال والاعمال</option>
+                        <option>كلية الشيخ نوح القضاة للشريعة والقانون</option>
+                        <option>كلية تكنولوجيا المعلومات</option>
+                        <option>كلية الدعوة واصول الدين</option>
+                    </select>
+                </td>
+
+                <td>
+                    <select id="s3_major" name="s3_major" required>
+                        <option value="">Select major</option>
+                    </select>
+                </td>
+
+                <td><input type="email" name="s3_email" required></td>
+            </tr>
+
+        </table>
+
+        <label>WEEKLY MEETING:</label>
+
+        <div class="row" style="margin-top:12px;">
+            <div class="field">
+                <label>TIME:</label>
+                <input type="text" name="meeting_time" placeholder="e.g. 11:00 AM" required>
+            </div>
+            <div class="field">
+                <label>DAY:</label>
+                <select name="meeting_day" required>
+                    <option value="">Select day</option>
+                    <option>Saturday</option>
+                    <option>Sunday</option>
+                    <option>Monday</option>
+                    <option>Tuesday</option>
+                    <option>Wednesday</option>
+                    <option>Thursday</option>
+                </select>
+            </div>
+        </div>
+
+        <label>Agreement:</label>
+
+        <div class="agreement-box">
+            <ul>
+                <li>
+                    The purpose of the Graduation Project is to ensure that all students are able to apply, analyze, synthesize, 
+                    and evaluate information and communicate significant knowledge and understanding. The student must 
+                    demonstrate his/her knowledge through a combination of research, work, writing, and presentation.
+                </li>
+                <li>
+                    Successful completion of the Graduation Project is required to graduate from 
+                    The World Islamic Science and Education University.
+                </li>
+                <li>
+                    <b>Students will be responsible for the following:</b>
+                    <ul>
+                        <li>Selecting an area of interest for the project and linking the project to career interest. (Already Done)</li>
+                        <li>Developing a project and submitting it to the Project Supervisor.</li>
+                        <li>Meeting all announced meetings and deadlines, and any other tasks required by the Graduation Project Committee.</li>
+                        <li>Completing and documenting all research and required written work in a proper format. (Some forms will be provided later)</li>
+                        <li>Investigating and using principles of research and writing that avoid plagiarism. Any student who does a similar act will be denied the right to complete the course, and a zero mark will be recorded.</li>
+                        <li>Meeting, as scheduled and necessary, with the project Supervisor.</li>
+                    </ul>
+                </li>
+                <li>
+                    <b>Project Supervisor will be responsible for the following:</b>
+                    <ul>
+                        <li>Assisting the student in understanding the requirements of the Graduation Project.</li>
+                        <li>Approving the student's proposal and assisting with the development of a timetable for completion.</li>
+                        <li>Supervising and advising students throughout the process, including conferring with the student regularly and completing the Progress Reports biweekly. (Forms will be provided)</li>
+                        <li>Notifying the Graduation Project Coordinator in writing if the student is behind schedule or experiencing any other problems. (Forms will be provided)</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <button type="submit" class="btn submit-btn">SUBMIT</button>
+
+    </form>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="graduation.html" style="display: inline-block; padding: 12px 28px; background: #eef4ff; color: #1864ab; border-radius: 12px; font-size: 15px; font-weight: 600; text-decoration: none; transition: background 0.2s ease, transform 0.2s ease;">
+        Back
+      </a>
+    </div>
+
+</div>
+
+<script>
+    const facultyMajors = {
+        "كلية الاداب والعلوم": [
+            "اللغة الغربية وادابها",
+            "التاريخ والحضارة الاسلامية",
+            "اللغة الانجليزية وادابها",
+            "الرياضيات",
+            "الكيمياء"
+        ],
+        "كلية العلوم التربوية": [
+            "تربية الطفولة المبكرة",
+            "التربية الخاصة",
+            "معلم صف",
+            "الارشاد والصحة النفسية"
+        ],
+        "كلية المذاهب الفقهية": [
+            "الفقه الحنفي",
+            "الفقه الشافعي",
+            "الفقه المالكي",
+            "الاصلاح الاسري",
+            "القضاء والافتاء"
+        ],
+        "كلية الفنون والعمارة الاسلامية": [
+            "الفنون الاسلامية والتطبيقية"
+        ],
+        "كلية المال والاعمال": [
+            "المحاسبة",
+            "نظم المعلومات الادارية",
+            "المصارف الاسلامية",
+            "العلوم المالية والمصرفية",
+            "ادارة الاعمال"
+        ],
+        "كلية الشيخ نوح القضاة للشريعة والقانون": [
+            "الفقه واصوله",
+            "القانون"
+        ],
+        "كلية تكنولوجيا المعلومات": [
+            "علم الحاسوب",
+            "امن وسرية الشبكات والمعلومات",
+            "هندسة البرمجيات",
+            "نظم شبكات الحاسوب"
+        ],
+        "كلية الدعوة واصول الدين": [
+            "اصول الدين",
+            "الاداء الصوتي والتجويد",
+            "القراءات القرانية"
+        ]
+    };
+
+    function updateMajors(facultySelect, majorSelectId) {
+        const selectedFaculty = facultySelect.value;
+        const majorSelect = document.getElementById(majorSelectId);
+
+        majorSelect.innerHTML = "<option value=''>Select major</option>";
+
+        if (facultyMajors[selectedFaculty]) {
+            facultyMajors[selectedFaculty].forEach(major => {
+                const opt = document.createElement("option");
+                opt.textContent = major;
+                opt.value = major;
+                majorSelect.appendChild(opt);
+            });
+        }
+    }
+</script>
+
+</body>
+</html>

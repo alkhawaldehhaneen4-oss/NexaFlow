@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Form Management System</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+    :root {
+      --bg: #f5f7fb;
+      --card-bg: #ffffff;
+      --primary: #1c7ed6;
+      --primary-dark: #1864ab;
+      --accent: #ffa94d;
+      --text: #1f2a37;
+      --muted: #6c7a89;
+      --border: #e1e7ef;
+      --shadow: 0 20px 45px rgba(15, 23, 42, 0.10);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif;
+      background: radial-gradient(circle at top, rgba(28, 126, 214, 0.12), transparent 50%) var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 14px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255,255,255,0.6);
+      width: min(100%, 540px);
+    }
+
+    .card a {
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      padding: 12px 30px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-block;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+
+    .card a:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(28, 126, 214, 0.25);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .hero-image {
+      width: 180px;
+      max-width: 100%;
+      margin: 20px auto;
+      display: block;
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="card">
+    <h1>اهلًا بكم في منصتنا المخصصة لطلاب الجامعات لتسهيل تقديم جميع الوثائق</h1>
+
+    <img src="pic01.jpeg" alt="صورة المنصة" class="hero-image">
+
+    <p class="muted">
+      المنصة مختصة للتسهيل على الطلاب تقديم جميع الوثائق الجامعية
+    </p>
+
+    <p>
+      يسعدنا استقبالكم في منصتنا الداعمة لطلاب الجامعة في مختلف شؤونهم الأكاديمية،
+      من مشاريع التخرج إلى الأعذار والتدريب الميداني والمواد الحرة،
+      لتوفير تجربة جامعية أسهل وأكثر تنظيمًا.
+    </p>
+
+    <a href="login.html">تسجيل الدخول</a>
+  </main>
+</body>
+</html>
